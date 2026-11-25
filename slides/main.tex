@@ -1,0 +1,317 @@
+\documentclass[aspectratio=169, 10pt]{beamer}
+
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{array}
+
+\usetheme[
+  pattern=network,
+  color=nudarkblue,
+  font=poppins,
+  numbering=fraction,
+  sectionpage=none
+]{wildcat}
+
+\title{Tiered ROI-Driven Retention for Company A}
+\subtitle{Turning Churn Prediction and Customer Archetypes into Net Margin}
+\author{GCI World 2026 September -- Final Assignment}
+\institute{Proof of Concept Business Proposal}
+\date{November 2026}
+
+\begin{document}
+
+%----------------------------------------------------------------------
+% SLIDE 1: TITLE
+%----------------------------------------------------------------------
+\begin{frame}
+\titlepage
+\end{frame}
+
+%----------------------------------------------------------------------
+% SLIDE 2: EXECUTIVE RECOMMENDATION
+%----------------------------------------------------------------------
+\begin{frame}{Executive Recommendation}{Target Top 10\% EVaR with a 3-Tier Playbook (+228\% Projected ROI)}
+\begin{block}{Decision for Company A}
+Replace untargeted retention discounts with a \textbf{3-tier intervention playbook} on the \textbf{Top 10\% of customers ranked by 6-month Expected Margin at Risk (EVaR)}.
+\end{block}
+
+\vspace{0.3em}
+\begin{columns}[t]
+\column{0.48\textwidth}
+\textbf{What changes on Monday:}
+\begin{itemize}
+  \item Score active subscribers weekly with \texttt{LGBMClassifier} (ROC-AUC 0.6955) and rank by 6-month EVaR.
+  \item Assign offers by economic tier: \textbf{Zero-Subsidy} plan/family fixes (\$2 CRM), \textbf{High-Touch} upgrades (\$25) in Q3--Q4, and \textbf{Digital} nudges (\$3) in Q1.
+  \item Validate causal lift via a 6-month randomized A/B pilot ($n=10,000$).
+\end{itemize}
+
+\column{0.48\textwidth}
+\textbf{Projected 6-month impact (20k test cohort):}
+\begin{itemize}
+  \item \textbf{Tiered Top 10\%:} +\$29.2K net margin, \textbf{+228\% ROI}, 4.9\% break-even retention lift.
+  \item \textbf{Flat \$35 Voucher:} -\$22.5K net loss (-32\% ROI, 26.4\% break-even).
+  \item \textbf{Downside resilience:} Tiered ROI remains positive (+99\%) even in the pessimistic case.
+\end{itemize}
+\end{columns}
+\end{frame}
+
+%----------------------------------------------------------------------
+% SLIDE 3: MARKET CONTEXT
+%----------------------------------------------------------------------
+\begin{frame}{US Wireless Market Context}{In a Saturated Market, Protecting Existing Margin Beats Chasing Net-Adds}
+\begin{columns}[t]
+\column{0.52\textwidth}
+\begin{itemize}
+  \item \textbf{Near-ceiling penetration:} US unique mobile penetration sits at 80--85\% and wireless-only households exceed 78\% (GSMA Intelligence; CDC/FCC).
+  \item \textbf{Elevated acquisition cost:} Aggressive 5G device promos and cable MVNO entry keep CAC high across postpaid and prepaid tiers (Light Reading, 2025).
+  \item \textbf{Retention drives EBITDA:} Major US carriers hold postpaid churn around 0.8--1.1\% monthly by bundling and protecting high-ARPU households (Fitch Ratings).
+\end{itemize}
+
+\column{0.45\textwidth}
+\begin{alertblock}{Implication for Company A}
+Every lost high-revenue subscriber costs several months of margin to replace. Yet blanket retention vouchers erode ARPU and subsidize customers who would stay anyway.
+\end{alertblock}
+
+\vspace{0.4em}
+\begin{exampleblock}{Strategic Focus}
+Allocate retention budget by expected margin saved, not uniform probability cutoffs.
+\end{exampleblock}
+\end{columns}
+
+\vfill
+{\tiny Sources: GSMA Intelligence (2025); CDC/FCC Wireless Substitution Report; Fitch Ratings US Telecom Outlook (2025); Light Reading (2025).}
+\end{frame}
+
+%----------------------------------------------------------------------
+% SLIDE 4: CLIENT SITUATION & BUSINESS QUESTION
+%----------------------------------------------------------------------
+\begin{frame}{Client Situation \& Problem Definition}{From Generic Churn Prediction to a Budgeted Targeting Decision}
+\begin{columns}[t]
+\column{0.48\textwidth}
+\textbf{Company A baseline:}
+\begin{itemize}
+  \item \textbf{100,000 subscribers} across \texttt{Client.csv} (50 cols) and \texttt{Record.csv} (51 cols), generating \textbf{\$5.85M/month} (\$58.72 avg bill).
+  \item \textbf{49.56\% sample churn} (case-control balanced snapshot, 31--60 days post-observation).
+  \item No in-house ML scoring or segmented retention rule.
+\end{itemize}
+
+\column{0.48\textwidth}
+\textbf{Concrete business decision:}
+\begin{block}{Target Question}
+Which customers should receive which retention offer, and at what budget threshold (Top 5\%, 10\%, or 20\% EVaR) do we maximize 6-month net margin?
+\end{block}
+\vspace{0.3em}
+\textbf{ML task:} Binary churn classification (\texttt{churn} $\in \{0,1\}$) combined with unsupervised archetypes ($K=5$) and log-odds prior recalibration (15.0\% 6M real-world rate).
+\end{columns}
+\end{frame}
+
+%----------------------------------------------------------------------
+% SLIDE 5: DATA QUALITY & FEATURE ENGINEERING
+%----------------------------------------------------------------------
+\begin{frame}{Data Audit \& Feature Engineering}{Missing Operational Telemetry Signals 62\% to 76\% Churn}
+\begin{center}
+  \includegraphics[width=0.92\textwidth,height=0.58\textheight,keepaspectratio]{../outputs/figures/eda_missingness_informativa.png}
+\end{center}
+\vspace{-0.3em}
+\begin{columns}[t]
+\column{0.48\textwidth}
+{\small \textbf{Audit findings:} Exact 1:1 join (0 duplicates). 9 demographic fields have >20\% nulls; missing \texttt{change\_mou} (76.1\% churn) and \texttt{rev\_Mean} (68.6\%) are kept as flags.}
+\column{0.48\textwidth}
+{\small \textbf{11 leakage-free features:} \texttt{overage\_share}, \texttt{mrc\_share}, \texttt{inactive\_subs}, \texttt{eqp\_to\_tenure\_ratio}, \texttt{drop\_blk\_rate}, \texttt{mou\_trend\_3v6}, \texttt{rev\_per\_mou}, missingness flags.}
+\end{columns}
+\end{frame}
+
+%----------------------------------------------------------------------
+% SLIDE 6: EDA BLOCK A - PARETO
+%----------------------------------------------------------------------
+\begin{frame}{EDA: Revenue Asymmetry (Pareto)}{Q4 Generates 48.4\% of Revenue (\$113/mo), While Q1 Has 52.7\% Churn}
+\begin{center}
+  \includegraphics[width=0.95\textwidth,height=0.60\textheight,keepaspectratio]{../outputs/figures/eda_bloque_a_pareto.png}
+\end{center}
+\vspace{-0.3em}
+{\small \textbf{Why flat incentives fail:} A Q4 customer pays \textbf{4.7x} more than a Q1 customer (\$113 vs. \$24/mo), with \$40.8/mo coming from overage. Spending \$35 on a Q1 customer destroys margin.}
+\end{frame}
+
+%----------------------------------------------------------------------
+% SLIDE 7: EDA BLOCK B - SILENT CHURN
+%----------------------------------------------------------------------
+\begin{frame}{EDA: Silent Churn}{55.7\% of Customers Never Call Care and Show the Highest Churn (51.8\%)}
+\begin{center}
+  \includegraphics[width=0.95\textwidth,height=0.60\textheight,keepaspectratio]{../outputs/figures/eda_bloque_b_silent_churn.png}
+\end{center}
+\vspace{-0.3em}
+{\small \textbf{Why reactive retention misses:} Customers who call care >5 times churn less (44.1\%) than silent users (51.8\%). Usage drops >100 min with zero calls reach >55\% churn, requiring proactive scoring.}
+\end{frame}
+
+%----------------------------------------------------------------------
+% SLIDE 8: EDA BLOCK C - ACTIONABLE LEVERS
+%----------------------------------------------------------------------
+\begin{frame}{EDA: Actionable Retention Levers}{Handset Aging, Overage Shock, and Household Contagion Drive Churn}
+\begin{center}
+  \includegraphics[width=0.98\textwidth,height=0.60\textheight,keepaspectratio]{../outputs/figures/eda_bloque_c_levers.png}
+\end{center}
+\vspace{-0.3em}
+{\small \textbf{Three commercial triggers:} Handsets >18m raise churn +14.1 pp; 56.9\% of Q4 faces overage $\ge$25\% (51.4\% churn); inactive household lines add +6 to +8.5 pp churn across every spend quartile.}
+\end{frame}
+
+%----------------------------------------------------------------------
+% SLIDE 9: UNSUPERVISED ARCHETYPES
+%----------------------------------------------------------------------
+\begin{frame}{Customer Archetypes (K-Means, K=5)}{Five Behavioral Segments Separate Overage Shock from Aging Handsets}
+\begin{center}
+  \includegraphics[width=0.95\textwidth,height=0.58\textheight,keepaspectratio]{../outputs/figures/phase31_archetypes_matrix.png}
+\end{center}
+\vspace{-0.3em}
+{\small \textbf{Fit without \texttt{churn}:} 9 standardized billing, usage, handset, and household features. \textbf{Household Contagion} (56.0\% churn) and \textbf{Aging Handset} (54.0\%) lead risk; \textbf{Overage-Shocked} (53.1\%) concentrates 59.2\% in Q4.}
+\end{frame}
+
+%----------------------------------------------------------------------
+% SLIDE 10: PREDICTIVE MODELING & EVALUATION
+%----------------------------------------------------------------------
+\begin{frame}{Predictive Modeling \& Lift}{LGBMClassifier Achieves 0.6955 Test ROC-AUC and 28.1\% Revenue Capture in Top 10\%}
+\begin{columns}[c]
+\column{0.47\textwidth}
+\scriptsize
+\resizebox{\textwidth}{!}{\begin{tabular}{lcccc}
+\toprule
+\textbf{Model} & \textbf{CV AUC} & \textbf{Test AUC} & \textbf{PR-AUC} & \textbf{P@10\%} \\
+\midrule
+\textbf{LGBMClassifier} & \textbf{0.6965} & \textbf{0.6955} & \textbf{0.6845} & \textbf{79.4\%} \\
+XGBClassifier & 0.6950 & 0.6948 & 0.6839 & 79.2\% \\
+LogisticRegression & 0.6379 & 0.6413 & 0.6244 & 70.2\% \\
+\bottomrule
+\end{tabular}}
+\vspace{0.5em}
+\normalsize
+\begin{itemize}
+  \item \textbf{Validation:} Stratified 80/20 split ($n_{\text{test}}=20,000$) + 5-fold stratified CV.
+  \item \textbf{Calibration:} Brier Score = \textbf{0.2205}; Top 10\% EVaR captures \textbf{28.1\%} of lost revenue.
+  \item \textbf{Why LightGBM:} Best ranking, native non-linear interactions, fast weekly scoring.
+\end{itemize}
+
+\column{0.51\textwidth}
+\includegraphics[width=\textwidth,height=0.62\textheight,keepaspectratio]{../outputs/figures/phase32_model_lift_shap.png}
+\end{columns}
+\vfill
+{\tiny Methods: Scikit-learn (Pedregosa et al., 2011); LightGBM (Ke et al., 2017); XGBoost (Chen \& Guestrin, 2016).}
+\end{frame}
+
+%----------------------------------------------------------------------
+% SLIDE 11: SHAP EXPLAINABILITY
+%----------------------------------------------------------------------
+\begin{frame}{Model Explainability (TreeExplainer SHAP)}{Actionable Drivers (\texttt{eqpdays}, \texttt{change\_mou}, \texttt{rev\_per\_mou}) Lead Predictions}
+\begin{columns}[t]
+\column{0.48\textwidth}
+\textbf{Top Actionable Drivers (Mean |SHAP|):}
+\begin{itemize}
+  \item \textbf{\texttt{eqpdays} (0.212, $r=+0.68$):} Older handsets strongly push churn upward.
+  \item \textbf{\texttt{change\_mou} (0.145, $r=-0.61$):} Falling minutes signal quiet disengagement.
+  \item \textbf{\texttt{rev\_per\_mou} (0.091) \& \texttt{hnd\_price} (0.076):} Price-per-minute strain and low-tier devices raise risk.
+  \item \textbf{\texttt{totmrc\_Mean} (0.065):} Higher fixed commitment anchors retention.
+\end{itemize}
+
+\column{0.48\textwidth}
+\textbf{Structural / Non-Actionable Context:}
+\begin{itemize}
+  \item \textbf{\texttt{months} (0.149)}, \texttt{lor} (0.056), \texttt{HHstatin} (0.033), \texttt{area} (0.031) control baseline risk but cannot be changed by a campaign.
+\end{itemize}
+\vspace{0.4em}
+\begin{block}{From Drivers to Offers}
+Use \texttt{eqpdays} for handset upgrades, \texttt{overage\_share} for plan right-sizing, and \texttt{inactive\_subs} for family consolidation.
+\end{block}
+\end{columns}
+\vfill
+{\tiny Method: TreeExplainer SHAP (Lundberg et al., 2020) on 2,000 holdout test subscribers.}
+\end{frame}
+
+%----------------------------------------------------------------------
+% SLIDE 12: BUSINESS PROPOSAL - 3-TIER PLAYBOOK
+%----------------------------------------------------------------------
+\begin{frame}{Business Proposal: 3-Tier ROI Playbook}{Match Intervention Cost to Customer Value and Trigger}
+\begin{center}
+  \includegraphics[width=0.95\textwidth,height=0.52\textheight,keepaspectratio]{../outputs/figures/phase41_tier_allocation_breakdown.png}
+\end{center}
+\vspace{-0.3em}
+\scriptsize
+\resizebox{\textwidth}{!}{\begin{tabular}{llll}
+\toprule
+\textbf{Tier} & \textbf{Eligibility Rule} & \textbf{Action / Lever} & \textbf{Unit Cost} \\
+\midrule
+Tier 2: Zero-Subsidy & \texttt{overage\_share} $\ge 25\%$ or \texttt{inactive\_subs} $\ge 1$ & Plan right-sizing or family consolidation & \$2 CRM (\$0 disc.) \\
+Tier 1: High-Touch & Q3--Q4, \texttt{eqpdays} $\ge 365$ or top-quartile risk & Concierge outreach + handset upgrade & \$25 \\
+Tier 3: Low-Cost Digital & Q1 and remaining preventive cohort & Automated SMS / app retention nudge & \$3 \\
+\bottomrule
+\end{tabular}}
+\end{frame}
+
+%----------------------------------------------------------------------
+% SLIDE 13: SCENARIO & SENSITIVITY ANALYSIS
+%----------------------------------------------------------------------
+\begin{frame}{Scenario \& Sensitivity Analysis (Top 5\% / 10\% / 20\%)}{Top 10\% Tiered Retention Delivers +228\% ROI and Stays Positive (+99\%) in Downside}
+\begin{center}
+  \includegraphics[width=0.95\textwidth,height=0.56\textheight,keepaspectratio]{../outputs/figures/phase41_tiered_roi_comparison.png}
+\end{center}
+\vspace{-0.3em}
+{\small \textbf{Test cohort ($n=20,000$, 6M 15\% prior, 70\% margin):} Top 10\% Tiered costs \textbf{\$12.8K}, retains \textbf{\$42.0K}, and nets \textbf{+\$29.2K} (\textbf{4.9\% break-even}). Flat \$35 voucher costs \$70.0K and loses \textbf{-\$22.5K} (26.4\% break-even).}
+\end{frame}
+
+%----------------------------------------------------------------------
+% SLIDE 14: LIMITATIONS & A/B PILOT PLAN
+%----------------------------------------------------------------------
+\begin{frame}{Limitations \& Controlled A/B Pilot Plan}{Validate Causal Uplift Before Full Rollout}
+\begin{columns}[t]
+\column{0.46\textwidth}
+\textbf{Key Limitations:}
+\begin{itemize}
+  \item \textbf{Association vs. causation:} SHAP and risk scores measure churn likelihood, not causal treatment uplift ($\tau_i$).
+  \item \textbf{Case-control sampling:} Log-odds recalibration (49.6\% $\rightarrow$ 15.0\%) requires periodic production monitoring.
+  \item \textbf{Adverse selection:} Avoid paying incentives to \textit{Sure Things}; move to Uplift Modeling after pilot data.
+\end{itemize}
+
+\column{0.50\textwidth}
+\begin{block}{6-Month Stratified A/B Pilot (Top 10\% EVaR)}
+\begin{itemize}
+  \item \textbf{Sample:} $n=10,000$ (5,000 Treatment vs. 5,000 Control), stratified by tier, quartile, and risk decile.
+  \item \textbf{Power:} Detects $\ge 2.0\text{ pp}$ churn drop ($\alpha=0.05$, power $>85\%$).
+  \item \textbf{Readouts:} Day 90 (take-up) and Day 180 (6M net margin).
+  \item \textbf{Go/No-Go:} Scale if net uplift beats \textbf{4.9\% break-even} ($p<0.05$) with no ARPU/care guardrail drop.
+\end{itemize}
+\end{block}
+\end{columns}
+\end{frame}
+
+%----------------------------------------------------------------------
+% SLIDE 15: REFERENCES
+%----------------------------------------------------------------------
+\begin{frame}{References}{External Market Data, Open-Source Libraries, and AI Attribution}
+\scriptsize
+\begin{itemize}
+  \item \textbf{Market \& Industry Sources:}
+  \begin{itemize}
+    \scriptsize
+    \item GSMA Intelligence (2025). \textit{The Mobile Economy North America}.
+    \item CDC / NCHS \& FCC. \textit{Wireless Substitution: Early Release of Estimates from the National Health Interview Survey}.
+    \item Fitch Ratings (2025). \textit{U.S. Telecommunications \& Fixed Wireless Access Outlook}.
+    \item Light Reading (2025). \textit{US Wireless Postpaid Churn and Cable MVNO Competition}.
+  \end{itemize}
+  \vspace{0.3em}
+  \item \textbf{Methods \& Software:}
+  \begin{itemize}
+    \scriptsize
+    \item Ke et al. (2017). \textit{LightGBM: A Highly Efficient Gradient Boosting Decision Tree}. NeurIPS.
+    \item Chen \& Guestrin (2016). \textit{XGBoost: A Scalable Tree Boosting System}. KDD.
+    \item Lundberg et al. (2020). \textit{From local explanations to global understanding with explainable AI for trees (SHAP)}. Nature Machine Intelligence.
+    \item Pedregosa et al. (2011). \textit{Scikit-learn: Machine Learning in Python}. JMLR.
+    \item Wolf, A. \textit{Wildcat Beamer Theme}. \url{https://github.com/aarondwolf/wildcat}.
+  \end{itemize}
+  \vspace{0.3em}
+  \item \textbf{Generative AI Disclosure:}
+  \begin{itemize}
+    \scriptsize
+    \item AI assistance used for EDA structuring, code refactoring, and slide drafting (chat history URL attached in Omnicampus submission).
+  \end{itemize}
+\end{itemize}
+\end{frame}
+
+\end{document}

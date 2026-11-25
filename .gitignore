@@ -6,3 +6,12 @@ outputs/
 .ipynb_checkpoints/
 __pycache__/
 *.pyc
+
+# LaTeX build artifacts
+slides/*.aux
+slides/*.log
+slides/*.nav
+slides/*.out
+slides/*.snm
+slides/*.toc
+slides/*.vrb
