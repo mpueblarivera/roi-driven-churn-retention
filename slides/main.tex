@@ -202,7 +202,7 @@ LogisticRegression & 0.6379 & 0.6413 & 0.6244 & 70.2\% \\
 % SLIDE 11: SHAP EXPLAINABILITY
 %----------------------------------------------------------------------
 \begin{frame}{Model Explainability (TreeExplainer SHAP)}{Actionable Drivers (\texttt{eqpdays}, \texttt{change\_mou}, \texttt{rev\_per\_mou}) Lead Predictions}
-\begin{columns}[c]
+\begin{columns}[t]
 \column{0.46\textwidth}
 {\small
 \textbf{Top Actionable Drivers (Mean |SHAP|):}
@@ -212,15 +212,16 @@ LogisticRegression & 0.6379 & 0.6413 & 0.6244 & 70.2\% \\
   \item \textbf{\texttt{rev\_per\_mou} (0.091) \& \texttt{hnd\_price} (0.076):} Rate strain and low-tier devices raise risk.
   \item \textbf{\texttt{totmrc\_Mean} (0.065):} Fixed plans anchor retention.
 \end{itemize}
+\vspace{0.2em}
 \textbf{Structural Context:} \texttt{months} (0.149), \texttt{lor} (0.056), \texttt{HHstatin} (0.033), \texttt{area} (0.031).
 }
-\vspace{0.3em}
+
+\column{0.52\textwidth}
+\includegraphics[width=\textwidth,height=0.52\textheight,keepaspectratio]{../outputs/figures/phase32_shap_drivers.png}
+\vspace{0.1em}
 \begin{block}{From Drivers to Offers}
 {\footnotesize Match \texttt{eqpdays} to upgrades, \texttt{overage\_share} to right-sizing, and \texttt{inactive\_subs} to family consolidation.}
 \end{block}
-
-\column{0.52\textwidth}
-\includegraphics[width=\textwidth,height=0.66\textheight,keepaspectratio]{../outputs/figures/phase32_shap_drivers.png}
 \end{columns}
 \vfill
 {\tiny Method: TreeExplainer SHAP (Lundberg et al., 2020) on 2,000 holdout test subscribers.}
