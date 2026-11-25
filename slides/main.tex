@@ -15,8 +15,8 @@
 
 \title{Tiered ROI-Driven Retention for Company A}
 \subtitle{Turning Churn Prediction and Customer Archetypes into Net Margin}
-\author{GCI World 2026 September -- Final Assignment}
-\institute{Proof of Concept Business Proposal}
+\author{Martin}
+\institute{GCI World 2026 September - Final Assignment (Proof of Concept)}
 \date{November 2026}
 
 \begin{document}
@@ -69,17 +69,18 @@ Replace untargeted retention discounts with a \textbf{3-tier intervention playbo
 \end{itemize}
 
 \column{0.45\textwidth}
+\vspace{-0.4em}
 \begin{alertblock}{Implication for Company A}
-Every lost high-revenue subscriber costs several months of margin to replace. Yet blanket retention vouchers erode ARPU and subsidize customers who would stay anyway.
+{\small Every lost high-revenue subscriber costs several months of margin to replace. Blanket retention vouchers erode ARPU and subsidize stayers.}
 \end{alertblock}
 
-\vspace{0.4em}
+\vspace{0.15em}
 \begin{exampleblock}{Strategic Focus}
-Allocate retention budget by expected margin saved, not uniform probability cutoffs.
+{\small Allocate retention budget by expected margin saved, not uniform probability cutoffs.}
 \end{exampleblock}
 \end{columns}
 
-\vfill
+\vspace{0.8em}
 {\tiny Sources: GSMA Intelligence (2025); CDC/FCC Wireless Substitution Report; Fitch Ratings US Telecom Outlook (2025); Light Reading (2025).}
 \end{frame}
 
@@ -171,7 +172,7 @@ Which customers should receive which retention offer, and at what budget thresho
 %----------------------------------------------------------------------
 \begin{frame}{Predictive Modeling \& Lift}{LGBMClassifier Achieves 0.6955 Test ROC-AUC and 28.1\% Revenue Capture in Top 10\%}
 \begin{columns}[c]
-\column{0.47\textwidth}
+\column{0.46\textwidth}
 \scriptsize
 \resizebox{\textwidth}{!}{\begin{tabular}{lcccc}
 \toprule
@@ -190,8 +191,8 @@ LogisticRegression & 0.6379 & 0.6413 & 0.6244 & 70.2\% \\
   \item \textbf{Why LightGBM:} Best ranking, native non-linear interactions, fast weekly scoring.
 \end{itemize}
 
-\column{0.51\textwidth}
-\includegraphics[width=\textwidth,height=0.62\textheight,keepaspectratio]{../outputs/figures/phase32_model_lift_shap.png}
+\column{0.52\textwidth}
+\includegraphics[width=\textwidth,height=0.66\textheight,keepaspectratio]{../outputs/figures/phase32_model_lift.png}
 \end{columns}
 \vfill
 {\tiny Methods: Scikit-learn (Pedregosa et al., 2011); LightGBM (Ke et al., 2017); XGBoost (Chen \& Guestrin, 2016).}
@@ -201,25 +202,25 @@ LogisticRegression & 0.6379 & 0.6413 & 0.6244 & 70.2\% \\
 % SLIDE 11: SHAP EXPLAINABILITY
 %----------------------------------------------------------------------
 \begin{frame}{Model Explainability (TreeExplainer SHAP)}{Actionable Drivers (\texttt{eqpdays}, \texttt{change\_mou}, \texttt{rev\_per\_mou}) Lead Predictions}
-\begin{columns}[t]
-\column{0.48\textwidth}
+\begin{columns}[c]
+\column{0.46\textwidth}
+{\small
 \textbf{Top Actionable Drivers (Mean |SHAP|):}
 \begin{itemize}
-  \item \textbf{\texttt{eqpdays} (0.212, $r=+0.68$):} Older handsets strongly push churn upward.
-  \item \textbf{\texttt{change\_mou} (0.145, $r=-0.61$):} Falling minutes signal quiet disengagement.
-  \item \textbf{\texttt{rev\_per\_mou} (0.091) \& \texttt{hnd\_price} (0.076):} Price-per-minute strain and low-tier devices raise risk.
-  \item \textbf{\texttt{totmrc\_Mean} (0.065):} Higher fixed commitment anchors retention.
+  \item \textbf{\texttt{eqpdays} (0.212, $r=+0.68$):} Older handsets push churn upward.
+  \item \textbf{\texttt{change\_mou} (0.145, $r=-0.61$):} Falling minutes signal quiet exit.
+  \item \textbf{\texttt{rev\_per\_mou} (0.091) \& \texttt{hnd\_price} (0.076):} Rate strain and low-tier devices raise risk.
+  \item \textbf{\texttt{totmrc\_Mean} (0.065):} Fixed plans anchor retention.
 \end{itemize}
-
-\column{0.48\textwidth}
-\textbf{Structural / Non-Actionable Context:}
-\begin{itemize}
-  \item \textbf{\texttt{months} (0.149)}, \texttt{lor} (0.056), \texttt{HHstatin} (0.033), \texttt{area} (0.031) control baseline risk but cannot be changed by a campaign.
-\end{itemize}
-\vspace{0.4em}
+\textbf{Structural Context:} \texttt{months} (0.149), \texttt{lor} (0.056), \texttt{HHstatin} (0.033), \texttt{area} (0.031).
+}
+\vspace{0.3em}
 \begin{block}{From Drivers to Offers}
-Use \texttt{eqpdays} for handset upgrades, \texttt{overage\_share} for plan right-sizing, and \texttt{inactive\_subs} for family consolidation.
+{\footnotesize Match \texttt{eqpdays} to upgrades, \texttt{overage\_share} to right-sizing, and \texttt{inactive\_subs} to family consolidation.}
 \end{block}
+
+\column{0.52\textwidth}
+\includegraphics[width=\textwidth,height=0.66\textheight,keepaspectratio]{../outputs/figures/phase32_shap_drivers.png}
 \end{columns}
 \vfill
 {\tiny Method: TreeExplainer SHAP (Lundberg et al., 2020) on 2,000 holdout test subscribers.}
