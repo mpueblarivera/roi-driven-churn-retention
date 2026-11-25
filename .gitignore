@@ -1,0 +1,8 @@
+
+# Raw datasets & environment
+.venv/
+data/raw/*.csv
+outputs/
+.ipynb_checkpoints/
+__pycache__/
+*.pyc
