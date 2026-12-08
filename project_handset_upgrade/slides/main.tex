@@ -1,0 +1,334 @@
+\documentclass[10pt,aspectratio=169]{beamer}
+
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{array}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, shapes.geometric}
+
+\usetheme{auriga}
+\usecolortheme{auriga}
+\urlstyle{same}
+
+% Editorial palette: Charcoal + Deep Teal + Muted Coral
+\definecolor{charcoal}{RGB}{17, 24, 39}
+\definecolor{tealaccent}{RGB}{15, 118, 110}
+\definecolor{coral}{RGB}{190, 18, 60}
+\definecolor{midgray}{RGB}{107, 114, 128}
+\definecolor{hairline}{RGB}{229, 231, 235}
+\definecolor{tintbg}{RGB}{249, 250, 251}
+
+\setbeamercolor{frametitle}{fg=charcoal}
+\setbeamercolor{structure}{fg=midgray}
+\setbeamercolor{item}{fg=tealaccent}
+
+% Minimalist section/slide subtitle helper
+\newcommand{\subhead}[1]{{\small\color{tealaccent}\bfseries #1}\par\vspace{0.5em}}
+\newcommand{\kpi}[2]{{\fontsize{24}{28}\selectfont\bfseries #1}\\[0.15em]{\scriptsize\color{midgray} #2}}
+
+\title{Targeted Handset Upgrade \& Trade-In Retention}
+\author{Martín Puebla, Chile}
+\institute{Final Assignment - GCI World 2026 September Program \samelineand November 2026}
+
+\begin{document}
+
+%----------------------------------------------------------------------
+% SLIDE 1: DARK EDITORIAL COVER
+%----------------------------------------------------------------------
+{
+  \setbeamercolor{background canvas}{bg=charcoal}
+  \setbeamercolor{title page}{fg=white}
+  \setbeamercolor{page number in head/foot}{fg=charcoal}
+  \begin{frame}
+    \vspace*{2.5em}
+    {\color{tealaccent}\footnotesize\bfseries COMPANY A}\\[1.0em]
+    {\fontsize{24}{29}\selectfont\bfseries\color{white} Targeted Handset Upgrade \&\\ Trade-In Retention}\\[1.2em]
+    {\color{hairline}\small Replacing blanket device subsidies with 12-month EVaR ranking}\\[2.5em]
+    {\color{white}\small Sofía Galleguillos}\\
+    {\color{midgray}\footnotesize Final Assignment - GCI World 2026 September Program}
+  \end{frame}
+}
+
+%----------------------------------------------------------------------
+% SLIDE 2: THE CORE PARADOX (HOOK)
+%----------------------------------------------------------------------
+\begin{frame}{The Subsidy Paradox}
+\subhead{Blanket \$45 handset upgrades lose -\$295.4K; ML-ranked Top 10\% EVaR nets +\$307.4K}
+
+\vspace{0.8em}
+\begin{columns}[T]
+\column{0.46\textwidth}
+\begin{tabular}{!{\color{coral}\vline width 2.2pt}p{0.88\textwidth}}
+  {\color{coral}\footnotesize\bfseries UNIFORM ROLLOUT (100\% ELIGIBLE)}\\[0.35em]
+  \kpi{\color{coral}-\$295.4K}{12-month net margin (-14.0\% ROI)}\\[0.7em]
+  {\small Subsidizing all 46,933 aging-handset accounts costs \$2.11M and requires an unrealistic 40.7\% churn reduction to break even.}
+\end{tabular}
+
+\column{0.46\textwidth}
+\begin{tabular}{!{\color{tealaccent}\vline width 2.2pt}p{0.88\textwidth}}
+  {\color{tealaccent}\footnotesize\bfseries TARGETED TOP 10\% EVAR}\\[0.35em]
+  \kpi{\color{tealaccent}+\$307.4K}{12-month net margin (+145.6\% ROI)}\\[0.7em]
+  {\small Focusing the \$45 net trade-in + 12-month lock-in on 4,692 high-risk, high-ARPU accounts cuts budget 90\% (\$211.1K) with a 14.3\% break-even.}
+\end{tabular}
+\end{columns}
+
+\vspace{1.4em}
+\noindent\rule{\textwidth}{0.4pt}\\[0.5em]
+{\small\textbf{Recommendation:} Launch a stratified A/B pilot on the Top 20\% EVaR pool ($n=9,389$) before scaling the Top 10\% policy.}
+\end{frame}
+
+%----------------------------------------------------------------------
+% SLIDE 3: MARKET & CLIENT CONTEXT (CONSOLIDATED)
+%----------------------------------------------------------------------
+\begin{frame}{Market \& Client Context}
+\subhead{In a saturated US market, 46.9\% of Company A's base carries aging or non-web devices}
+
+\vspace{0.4em}
+\begin{columns}[T]
+\column{0.48\textwidth}
+{\small\textbf{US Wireless Landscape}}
+\begin{itemize}
+  \item Unique mobile penetration sits at 80--85\%, with wireless-only households above 78\% (GSMA Intelligence, 2025; CDC/NCHS, 2025).
+  \item Aggressive 5G promos keep CAC high, so multi-quarter lock-in protects retention and ARPU (FCC, 2024).
+\end{itemize}
+
+\column{0.48\textwidth}
+{\small\textbf{Company A Snapshot (100,000 Accounts)}}
+\begin{itemize}
+  \item 46,933 eligible accounts (46.9\%) hold \texttt{eqpdays} $\ge 365$ or \texttt{hnd\_webcap = NA}.
+  \item Eligible accounts churn at 54.97\% vs. 44.78\% for newer devices (+10.19 pp).
+  \item Rank eligible accounts by 12-month EVaR (25\% annual prior, 70\% margin).
+\end{itemize}
+\end{columns}
+
+\vfill
+{\tiny Sources: GSMA Intelligence (2025); CDC/NCHS Wireless Substitution Report (2025); FCC Communications Marketplace Report (2024).}
+\end{frame}
+
+%----------------------------------------------------------------------
+% SLIDE 4: EDA 1 - WHEN DEVICES AGE
+%----------------------------------------------------------------------
+\begin{frame}{When Handsets Become a Churn Trigger}
+\subhead{Churn rises +14.1 pp from handsets under 6 months (41.7\%) to over 18 months (55.8\%)}
+
+\begin{center}
+  \includegraphics[width=0.88\textwidth,height=0.58\textheight,keepaspectratio]{../outputs/figures/eda_eqpdays_buckets_churn.png}
+\end{center}
+{\small\color{midgray} Nearly half the base (45,447 accounts) has a device older than 365 days, our trade-in cutoff.}
+\end{frame}
+
+%----------------------------------------------------------------------
+% SLIDE 5: EDA 2 - WHICH DEVICES FAIL
+%----------------------------------------------------------------------
+\begin{frame}{Which Devices Carry the Highest Exit Risk}
+\subhead{Non-web devices (59.2\% churn), refurbished units (+4.5 pp), and budget phones (57.5\%) lead attrition}
+
+\begin{columns}[c]
+\column{0.32\textwidth}
+\includegraphics[width=\textwidth,height=0.52\textheight,keepaspectratio]{../outputs/figures/eda_hnd_webcap_churn.png}
+\column{0.32\textwidth}
+\includegraphics[width=\textwidth,height=0.52\textheight,keepaspectratio]{../outputs/figures/eda_refurb_new_churn.png}
+\column{0.32\textwidth}
+\includegraphics[width=\textwidth,height=0.52\textheight,keepaspectratio]{../outputs/figures/eda_hnd_price_churn.png}
+\end{columns}
+\vspace{0.6em}
+{\small\color{midgray} Literal \texttt{'NA'} in \texttt{hnd\_webcap} (10,188 accounts) flags non-web devices; upgrading these legacy tiers directly removes a +12.1 pp churn penalty.}
+\end{frame}
+
+%----------------------------------------------------------------------
+% SLIDE 6: EDA 3 - WHO PAYS BACK THE SUBSIDY
+%----------------------------------------------------------------------
+\begin{frame}{Who Pays Back a \$45 Upgrade Subsidy}
+\subhead{Q4 generates 46.9\% of eligible revenue (\$94/mo vs. \$22/mo in Q1)}
+
+\begin{columns}[c]
+\column{0.60\textwidth}
+\includegraphics[width=\textwidth,height=0.60\textheight,keepaspectratio]{../outputs/figures/eda_eligible_revenue_quartiles.png}
+
+\column{0.38\textwidth}
+\kpi{\color{tealaccent}46.9\%}{of eligible revenue in Q4}\\[1.0em]
+\kpi{\color{charcoal}54.4--55.2\%}{churn across all quartiles}\\[1.0em]
+{\small Uniform churn rates across spend tiers mean probability alone misallocates budget; ranking by EVaR protects Q3--Q4 margin.}
+\end{columns}
+\end{frame}
+
+%----------------------------------------------------------------------
+% SLIDE 7: TARGETING ENGINE (MODEL + LIFT)
+%----------------------------------------------------------------------
+\begin{frame}{Targeting Engine: XGBoost \& EVaR Lift}
+\subhead{XGBClassifier reaches 0.6938 CV ROC-AUC and captures 26.0\% of eligible lost revenue in Decile 1}
+
+\begin{columns}[T]
+\column{0.46\textwidth}
+\scriptsize
+\resizebox{\textwidth}{!}{\begin{tabular}{lcccc}
+\toprule
+\textbf{Model (Eligible Test)} & \textbf{CV AUC} & \textbf{Test AUC} & \textbf{PR-AUC} & \textbf{P@10\%} \\
+\midrule
+\textbf{XGBClassifier} & \textbf{0.6938} & \textbf{0.6487} & \textbf{0.6910} & \textbf{78.5\%} \\
+LGBMClassifier & 0.6926 & 0.6470 & 0.6892 & 80.2\% \\
+LogisticRegression & 0.6295 & 0.5968 & 0.6285 & 67.9\% \\
+\bottomrule
+\end{tabular}}
+\vspace{0.8em}
+\normalsize
+\begin{itemize}
+  \item \textbf{Top 10\% EVaR Decile:} 2.60x revenue lift, \$122.91/mo ARPU, 59.56\% real churn.
+  \item \textbf{Leakage-free setup:} 80/20 stratified split, 5-fold CV, evaluated strictly on $n=9,463$ eligible test accounts (Brier = 0.2308).
+\end{itemize}
+
+\column{0.52\textwidth}
+\includegraphics[width=\textwidth,height=0.58\textheight,keepaspectratio]{../outputs/figures/model_evar_decile_lift.png}
+\end{columns}
+\vfill
+{\tiny Methods: Scikit-learn (Pedregosa et al., 2011); XGBoost (Chen \& Guestrin, 2016); LightGBM (Ke et al., 2017).}
+\end{frame}
+
+%----------------------------------------------------------------------
+% SLIDE 8: SHAP EXPLAINABILITY (COMBINED VISUAL)
+%----------------------------------------------------------------------
+\begin{frame}{What Drives Risk Inside the Aging Cohort}
+\subhead{Usage volume, usage drops, equipment age, and handset price lead SHAP attributions}
+
+\begin{columns}[c]
+\column{0.48\textwidth}
+\includegraphics[width=\textwidth,height=0.58\textheight,keepaspectratio]{../outputs/figures/shap_feature_importance.png}
+\column{0.50\textwidth}
+\includegraphics[width=\textwidth,height=0.58\textheight,keepaspectratio]{../outputs/figures/shap_summary_beeswarm.png}
+\end{columns}
+\vspace{0.3em}
+{\small\color{midgray} Even within \texttt{eqpdays} $\ge 365$, older devices (\texttt{0.138}) and lower \texttt{hnd\_price} (\texttt{0.080}) continue pushing log-odds upward (TreeExplainer, $n=2,000$).}
+\end{frame}
+
+%----------------------------------------------------------------------
+% SLIDE 9: 12-MONTH ECONOMICS
+%----------------------------------------------------------------------
+\begin{frame}{12-Month Economic Simulation (\$45 Net Trade-In)}
+\subhead{Targeting Top 5\% to 20\% EVaR yields +\$217.7K to +\$387.1K net margin}
+
+\begin{center}
+  \includegraphics[width=0.90\textwidth,height=0.45\textheight,keepaspectratio]{../outputs/figures/econ_targeting_roi_comparison.png}
+\end{center}
+\scriptsize
+\resizebox{\textwidth}{!}{\begin{tabular}{lrrrrrr}
+\toprule
+\textbf{Policy (12M, 25\% Prior, 70\% Margin)} & \textbf{Accounts} & \textbf{Cost} & \textbf{Retained Margin} & \textbf{Net Benefit} & \textbf{ROI} & \textbf{Break-Even} \\
+\midrule
+Top 5\% EVaR 12M & 2,346 & \$105,566 & \$323,220 & +\$217,654 & +206.2\% & 11.4\% \\
+\textbf{Top 10\% EVaR 12M (Recommended)} & \textbf{4,692} & \textbf{\$211,132} & \textbf{\$518,512} & \textbf{+\$307,380} & \textbf{+145.6\%} & \textbf{14.3\%} \\
+Top 20\% EVaR 12M & 9,389 & \$422,486 & \$809,585 & +\$387,098 & +91.6\% & 18.3\% \\
+Uniform Random (20\%) & 9,389 & \$422,486 & \$361,162 & -\$61,325 & -14.5\% & 40.9\% \\
+Uniform Baseline (100\%) & 46,933 & \$2,111,985 & \$1,816,568 & -\$295,417 & -14.0\% & 40.7\% \\
+\bottomrule
+\end{tabular}}
+\end{frame}
+
+%----------------------------------------------------------------------
+% SLIDE 10: SENSITIVITY ANALYSIS
+%----------------------------------------------------------------------
+\begin{frame}{Downside Sensitivity Analysis}
+\subhead{EVaR-ranked cohorts stay profitable even at 20\% relative churn reduction}
+
+\begin{center}
+  \includegraphics[width=0.92\textwidth,height=0.56\textheight,keepaspectratio]{../outputs/figures/econ_sensitivity_scenarios.png}
+\end{center}
+{\small\color{midgray} In the Pessimistic (20\% lift) case, Top 10\% still nets +\$85.2K (+40.3\% ROI) and Top 5\% nets +\$79.1K (+75.0\% ROI). Uniform baselines lose money in both Pessimistic and Base scenarios.}
+\end{frame}
+
+%----------------------------------------------------------------------
+% SLIDE 11: OPERATIONAL WORKFLOW (TIKZ PIPELINE)
+%----------------------------------------------------------------------
+\begin{frame}{Operational Playbook: 4-Step Execution}
+\subhead{Monthly scoring and automated trade-in fulfillment with 12-month contract renewal}
+
+\vspace{1.5em}
+\begin{center}
+\begin{tikzpicture}[
+  stepbox/.style={
+    rectangle, rounded corners=3pt, draw=tealaccent, fill=tintbg,
+    line width=1pt, text width=2.65cm, minimum height=2.6cm, align=left, inner sep=6pt
+  },
+  arr/.style={-{Stealth[length=2.8mm]}, line width=1.4pt, charcoal}
+]
+  \node[stepbox] (s1) {
+    {\color{tealaccent}\footnotesize\bfseries 01. FILTER}\\[0.3em]
+    {\scriptsize Select active accounts with \texttt{eqpdays} $\ge 365$ or \texttt{hnd\_webcap = NA} (46.9\% of base).}
+  };
+  \node[stepbox, right=0.35cm of s1] (s2) {
+    {\color{tealaccent}\footnotesize\bfseries 02. SCORE EVAR}\\[0.3em]
+    {\scriptsize Run \texttt{XGBClassifier}, recalibrate to 25\% 12M prior, and rank by 12M EVaR.}
+  };
+  \node[stepbox, right=0.35cm of s2] (s3) {
+    {\color{tealaccent}\footnotesize\bfseries 03. OFFER \$45}\\[0.3em]
+    {\scriptsize Dispatch targeted \$45 net trade-in credit to Top 10\% EVaR via app/SMS/retail.}
+  };
+  \node[stepbox, right=0.35cm of s3] (s4) {
+    {\color{tealaccent}\footnotesize\bfseries 04. LOCK-IN 12M}\\[0.3em]
+    {\scriptsize Reset \texttt{eqpdays} to zero and secure a 12-month service renewal.}
+  };
+
+  \draw[arr] (s1) -- (s2);
+  \draw[arr] (s2) -- (s3);
+  \draw[arr] (s3) -- (s4);
+\end{tikzpicture}
+\end{center}
+
+\vspace{1.2em}
+\noindent\rule{\textwidth}{0.4pt}\\[0.5em]
+{\small\textbf{Governance:} Re-score monthly; monitor organic upgrade rate and net ARPU post-subsidy.}
+\end{frame}
+
+%----------------------------------------------------------------------
+% SLIDE 12: CAUSAL VALIDATION & LIMITATIONS
+%----------------------------------------------------------------------
+\begin{frame}{Causal Validation \& Key Risks}
+\subhead{Run a stratified A/B pilot on Top 20\% EVaR to measure lift and upgrade cannibalization}
+
+\vspace{0.5em}
+\begin{columns}[T]
+\column{0.48\textwidth}
+{\small\textbf{Methodological Risks}}
+\begin{itemize}
+  \item \textbf{Observational confounding:} \texttt{eqpdays} reflects survival and selection; predictive risk does not guarantee treatment uplift.
+  \item \textbf{Upgrade cannibalization:} Subsidizing subscribers who would upgrade organically wastes \$45 per unit.
+  \item \textbf{Prior drift:} Quarterly recalibration required if annual churn shifts from 25\%.
+\end{itemize}
+
+\column{0.48\textwidth}
+{\small\textbf{Stratified A/B Pilot (Top 20\% Pool, $n=9,389$)}}
+\begin{itemize}
+  \item \textbf{Design:} 50/50 split stratified by EVaR quartile and \texttt{eqpdays} bucket (34.2\% base churn).
+  \item \textbf{Power ($\alpha=0.05$, 80\%):} 2,140/arm detects 4.0 pp MDE; 3,836/arm detects 3.0 pp MDE.
+  \item \textbf{Go/No-Go:} Week 4 take-up, Day 90 early retention, Month 6--12 net margin vs. 14.3\% break-even and Control organic upgrade rate.
+\end{itemize}
+\end{columns}
+\end{frame}
+
+%----------------------------------------------------------------------
+% SLIDE 13: REFERENCES
+%----------------------------------------------------------------------
+\begin{frame}{References}
+\scriptsize
+\begin{itemize}
+  \item \textbf{Market \& Industry Sources:}
+  \begin{itemize}
+    \scriptsize
+    \item GSMA Intelligence (2025). \textit{The Mobile Economy}. \url{https://www.gsma.com/solutions-and-impact/connectivity-for-good/mobile-economy/}
+    \item CDC / NCHS (2025). \textit{Wireless Substitution: Early Release of Estimates (Jul--Dec 2024)}. \url{https://stacks.cdc.gov/view/cdc/174608}
+    \item FCC (2024). \textit{2024 Communications Marketplace Report (FCC 24-136)}. \url{https://docs.fcc.gov/public/attachments/FCC-24-136A1.pdf}
+  \end{itemize}
+  \vspace{0.3em}
+  \item \textbf{Methods \& Software:}
+  \begin{itemize}
+    \scriptsize
+    \item Chen \& Guestrin (2016). \textit{XGBoost: A Scalable Tree Boosting System}. KDD. \url{https://arxiv.org/abs/1603.02754}
+    \item Ke et al. (2017). \textit{LightGBM: A Highly Efficient Gradient Boosting Decision Tree}. NeurIPS. \url{https://proceedings.neurips.cc/paper/2017/hash/6449f44a102fde848669bdd9eb6b76fa-Abstract.html}
+    \item Lundberg et al. (2020). \textit{From local explanations to global understanding with explainable AI for trees (SHAP)}. \url{https://github.com/shap/shap}
+    \item Pedregosa et al. (2011). \textit{Scikit-learn: Machine Learning in Python}. JMLR. \url{https://jmlr.org/papers/v12/pedregosa11a.html}
+    \item Athalye, A. \textit{Auriga Beamer Theme}. \url{https://github.com/anishathalye/auriga}
+  \end{itemize}
+\end{itemize}
+\end{frame}
+
+\end{document}
