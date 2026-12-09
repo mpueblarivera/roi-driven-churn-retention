@@ -120,4 +120,4 @@ uv sync
 uv run jupyter lab notebooks/MartinPuebla.ipynb
 ```
 
-> **Note on raw data:** Raw CSV files (`data/raw/Client.csv`, `data/raw/Record.csv`) are excluded via `.gitignore` due to dataset redistribution constraints. Place them in `data/raw/` to re-execute the pipeline end-to-end.
+> **Dataset & Reproducibility Note:** This project uses a US wireless telecom churn dataset (100,000 subscribers across `Client.csv` and `Record.csv`, derived from the public Cell2Cell / Teradata Center Telecom Churn benchmark provided during the GCI World 2026 program). Raw CSV files are excluded via `.gitignore`; place `Client.csv` and `Record.csv` inside `data/raw/` to re-execute the pipeline end-to-end.
