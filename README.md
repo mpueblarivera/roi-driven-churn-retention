@@ -120,4 +120,4 @@ uv sync
 uv run jupyter lab notebooks/MartinPuebla.ipynb
 ```
 
-> **Dataset & Reproducibility Note:** This project uses a US wireless telecom churn dataset (100,000 subscribers across `Client.csv` and `Record.csv`, derived from the public Cell2Cell / Teradata Center Telecom Churn benchmark provided during the GCI World 2026 program). Raw CSV files are excluded via `.gitignore`; place `Client.csv` and `Record.csv` inside `data/raw/` to re-execute the pipeline end-to-end.
+> **Dataset & Reproducibility Note:** This project uses the 100,000-subscriber US wireless telecom churn dataset ([Cell2Cell / Telecom Customer Churn on Kaggle](https://www.kaggle.com/datasets/abhinav89/telecom-customer)), provided in the GCI World 2026 program split into `Client.csv` (50 cols) and `Record.csv` (51 cols). Raw CSV files are excluded via `.gitignore`; place `Client.csv` and `Record.csv` inside `data/raw/` to re-execute the pipeline end-to-end.
