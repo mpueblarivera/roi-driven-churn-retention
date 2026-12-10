@@ -1,7 +1,7 @@
 [project]
-name = "gci-final-assignment"
+name = "roi-driven-churn-retention"
 version = "0.1.0"
-description = "Add your description here"
+description = "ROI-driven telecom churn retention modeling, behavioral archetypes, and EVaR optimization"
 readme = "README.md"
 authors = [
     { name = "Martin Puebla", email = "martin.puebla.rivera@gmail.com" }
@@ -21,9 +21,6 @@ dependencies = [
     "shap>=0.51.0",
     "xgboost>=3.2.0",
 ]
-
-[project.scripts]
-gci-final-assignment = "gci_final_assignment:main"
 
 [build-system]
 requires = ["uv_build>=0.13.9,<0.14.0"]
