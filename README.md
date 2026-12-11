@@ -1,9 +1,9 @@
 # ROI-Driven Churn Retention: Predictive Modeling, Archetypes & EVaR Optimization
 
-[![Python 3.11+](https://img.shields.io/badge/Python-3.11+-3776AB?logo=python&logoColor=white)](pyproject.toml)
-[![LightGBM](https://img.shields.io/badge/LightGBM-4.7+-9cf)](pyproject.toml)
-[![SHAP](https://img.shields.io/badge/Explainability-SHAP-FF6F00)](src/modeling.py)
-[![uv](https://img.shields.io/badge/uv-managed-DE5FE9?logo=astral&logoColor=white)](uv.lock)
+[![Python 3.11+](https://img.shields.io/badge/Python-3.11+-3776AB?style=for-the-badge&logo=python&logoColor=white)](pyproject.toml)
+[![LightGBM](https://img.shields.io/badge/LightGBM-4.7+-9cf?style=for-the-badge)](pyproject.toml)
+[![SHAP](https://img.shields.io/badge/Explainability-SHAP-FF6F00?style=for-the-badge)](src/modeling.py)
+[![uv](https://img.shields.io/badge/uv-managed-DE5FE9?style=for-the-badge&logo=astral&logoColor=white)](uv.lock)
 
 Data science and decision-optimization pipeline for telecom subscriber retention. The project combines `LightGBM` churn modeling, unsupervised `K-Means` behavioral archetypes, log-odds prior recalibration, and 6-month Expected Margin at Risk (EVaR) ranking to allocate retention budget where it maximizes net margin.
 
